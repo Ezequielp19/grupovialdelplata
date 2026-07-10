@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --brand-red: #e01220;
+  --brand-yellow: #f0c810;
+  --brand-mustard: #c09010;
+  --brand-dark: #2f2f2f;
+  --brand-muted: #5c5c5c;
+  --brand-light: #f7f5f0;
+  --background: #ffffff;
+  --foreground: #2f2f2f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-red: var(--brand-red);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-mustard: var(--brand-mustard);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-light: var(--brand-light);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-yellow) 55%, white);
+  color: var(--brand-dark);
+}
+
+@keyframes hero-veil {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-zoom {
+  0% {
+    transform: scale(1.14) translate3d(0, 2%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-title {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(2rem);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-line {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-text {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.hero-media {
+  overflow: hidden;
+}
+
+.hero-image {
+  will-change: transform;
+  animation: hero-zoom 14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-veil {
+  pointer-events: none;
+  z-index: 1;
+  animation: hero-veil 1.35s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards;
+}
+
+.hero-overlay {
+  z-index: 1;
+  animation: hero-overlay-in 1.4s ease-out 0.2s both;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  animation: hero-title 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+.hero-line {
+  transform-origin: left center;
+  animation: hero-line 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.95s both;
+}
+
+.hero-text {
+  animation: hero-text 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image,
+  .hero-veil,
+  .hero-overlay,
+  .hero-title,
+  .hero-line,
+  .hero-text {
+    animation: none;
+  }
+
+  .hero-veil {
+    opacity: 0;
+  }
+}
+
